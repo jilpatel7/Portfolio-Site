@@ -268,6 +268,19 @@ h2 {
   justify-content: center;
   isolation: isolate;
 }
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  background: radial-gradient(
+    ellipse,
+    #dce8d3 0%,
+    #eaf0e440 48%,
+    transparent 72%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
 .art-grid {
   position: absolute;
   inset: 0;
@@ -293,31 +306,20 @@ h2 {
 }
 .portrait-card {
   width: 300px;
-  height: 340px;
-  background: #e8eddf;
+  height: 360px;
+  background: #fefffc;
   border: 1px solid #d5deca;
-  border-radius: 12px;
-  transform: rotate(-7deg);
-  box-shadow: 0 28px 55px -28px #5c6d4a5c;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 7px #ffffff80,
+    0 24px 48px -18px #3b573d30,
+    0 4px 12px #29452e08;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 22px;
   position: relative;
   overflow: hidden;
-}
-.portrait-card:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    #23391e03 2px,
-    #23391e03 3px
-  );
-  pointer-events: none;
 }
 .portrait-top,
 .portrait-bottom {
@@ -342,7 +344,7 @@ h2 {
   flex: 1;
   min-height: 0;
   margin-block: 14px;
-  border-radius: 7px;
+  border-radius: 10px;
   overflow: hidden;
 }
 .hero-portrait-image {
@@ -384,7 +386,7 @@ h2 {
   transform: rotate(4deg);
 }
 .note-bottom {
-  bottom: 55px;
+  bottom: 18px;
   left: -15px;
   transform: rotate(-3deg);
   animation-delay: -3s;
@@ -1705,7 +1707,7 @@ h2 {
   }
   .note-bottom {
     left: 5px;
-    bottom: 45px;
+    bottom: 12px;
   }
   .floating-note {
     padding: 11px;
@@ -1806,7 +1808,7 @@ h2 {
   }
   .note-bottom {
     left: 0;
-    bottom: 25px;
+    bottom: 0;
   }
   .floating-note {
     gap: 7px;
@@ -2133,7 +2135,7 @@ h2 {
   }
   .note-bottom {
     left: 0;
-    bottom: 29px;
+    bottom: 0;
   }
   .art-label {
     font-size: 6px;
