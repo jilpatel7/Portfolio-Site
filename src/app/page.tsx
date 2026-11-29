@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   BriefcaseBusiness,
   Code2,
   Download,
   GraduationCap,
+  HeartPulse,
   Layers3,
   Mail,
   MapPin,
@@ -15,6 +17,7 @@ import { LinkedInIcon } from "@/components/linkedin-icon";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { ProjectCard } from "@/components/project-card";
+import { TechStack } from "@/components/tech-stack";
 import { ComingContent } from "@/components/coming-content";
 import { journey, profile, projects, skillGroups } from "@/data/portfolio";
 
@@ -79,7 +82,7 @@ export default function Home() {
                   src={profile.image}
                   alt="Jil Patel smiling by the sea"
                   fill
-                  sizes="(max-width: 600px) 202px, (max-width: 800px) 161px, (max-width: 1100px) 214px, 254px"
+                  sizes="(max-width: 343px) calc(100vw - 104px), (max-width: 600px) 240px, (max-width: 800px) 197px, (max-width: 1100px) 252px, 314px"
                   preload
                   className="hero-portrait-image"
                 />
@@ -119,23 +122,7 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="stack-strip">
-          <div className="container">
-            <span>MY EVERYDAY TOOLKIT</span>
-            <div>
-              {[
-                "Next.js",
-                "React",
-                "TypeScript",
-                "Node.js",
-                "PostgreSQL",
-                "Python",
-              ].map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-          </div>
-        </div>
+        <TechStack />
 
         <section id="about" className="section about-section">
           <div className="container about-grid">
@@ -198,14 +185,40 @@ export default function Home() {
               </div>
             </Reveal>
             <div className="projects-grid">
-              {projects.map((project, index) => (
-                <ProjectCard
-                  key={project.slug}
-                  project={project}
-                  index={index}
-                />
-              ))}
+              {projects
+                .filter((project) => project.kind === "public")
+                .map((project, index) => (
+                  <ProjectCard
+                    key={project.slug}
+                    project={project}
+                    index={index}
+                  />
+                ))}
             </div>
+            {projects
+              .filter((project) => project.kind === "private")
+              .map((project) => (
+                <Reveal key={project.slug}>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="additional-project"
+                  >
+                    <span className="additional-project-icon">
+                      <HeartPulse
+                        size={27}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <div>
+                      <span className="eyebrow">MORE DEVELOPMENT WORK</span>
+                      <h3>{project.name}</h3>
+                      <p>{project.summary}</p>
+                    </div>
+                    <span className="text-link">Explore project</span>
+                  </Link>
+                </Reveal>
+              ))}
           </div>
         </section>
 

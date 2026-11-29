@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, Mail } from "lucide-react";
+import { Check, Globe, Mail } from "lucide-react";
 import { projects, profile } from "@/data/portfolio";
 import { ProjectVisual } from "@/components/project-visual";
 import { Button } from "@/components/ui/button";
@@ -17,10 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  return {
-    title: project?.name ?? "Project",
-    description: project?.description,
-  };
+  return { title: project?.name ?? "Project", description: project?.summary };
 }
 export default async function ProjectPage({
   params,
@@ -41,57 +39,192 @@ export default async function ProjectPage({
           All projects
         </Link>
       </header>
-      <main id="main" className="container project-detail">
-        <div className="detail-heading">
-          <span className="eyebrow">{project.category}</span>
-          <h1>
-            {project.name}
-            <span>.</span>
-          </h1>
-          <p>{project.summary}</p>
-        </div>
-        <ProjectVisual project={project} large />
-        <div className="detail-body">
-          <aside>
-            <span className="eyebrow">MY ROLE</span>
-            <p>Development contributions</p>
-            <span className="eyebrow">BUILT WITH</span>
+      <main id="main" className="project-detail" data-project={project.slug}>
+        <div className="container">
+          <div className="case-heading">
+            <div>
+              <span className="eyebrow">{project.category}</span>
+              <h1>
+                {project.name}
+                <span>.</span>
+              </h1>
+              <p>{project.summary}</p>
+            </div>
+            {project.kind === "public" && (
+              <Button asChild>
+                <a
+                  href={project.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Globe size={17} aria-hidden="true" /> Visit live website
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </Button>
+            )}
+          </div>
+          <ProjectVisual project={project} large />
+          <dl className="case-facts">
+            <div>
+              <dt>MY ROLE</dt>
+              <dd>{project.role}</dd>
+            </div>
+            <div>
+              <dt>BUILT FOR</dt>
+              <dd>{project.audience}</dd>
+            </div>
+            <div>
+              <dt>FOCUS</dt>
+              <dd>
+                {project.kind === "public"
+                  ? "Product development"
+                  : "Application development"}
+              </dd>
+            </div>
+          </dl>
+          <div className="case-overview">
+            <div>
+              <span className="eyebrow">THE PRODUCT</span>
+              <h2>
+                A closer <span className="serif-accent">look.</span>
+              </h2>
+            </div>
+            <div>
+              <p className="case-lead">{project.description}</p>
+              <p>{project.context}</p>
+              {project.kind === "public" && (
+                <a
+                  className="text-link case-source"
+                  href={project.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Product overview from {project.domain}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+            </div>
+          </div>
+          <section
+            className="case-capabilities"
+            aria-labelledby="capabilities-title"
+          >
+            <span className="eyebrow">WHAT IT BRINGS TOGETHER</span>
+            <h2 id="capabilities-title">
+              Built around <span className="serif-accent">real needs.</span>
+            </h2>
+            <div className="capability-grid">
+              {project.capabilities.map((capability) => (
+                <article className="capability" key={capability.title}>
+                  <h3>{capability.title}</h3>
+                  <p>{capability.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+          {project.kind === "public" && (
+            <section className="case-gallery" aria-labelledby="gallery-title">
+              <div className="case-gallery-heading">
+                <div>
+                  <span className="eyebrow">ON THE WEB</span>
+                  <h2 id="gallery-title">
+                    The product, <span className="serif-accent">in view.</span>
+                  </h2>
+                </div>
+                <p>Desktop and mobile previews of the public website.</p>
+              </div>
+              <div className="case-gallery-grid">
+                <figure className="case-desktop-shot">
+                  <div>
+                    <a
+                      href={project.screenshots.feature}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open full-size ${project.name} desktop website preview`}
+                    >
+                      <Image
+                        src={project.screenshots.feature}
+                        alt={`${project.name} public product overview on desktop`}
+                        width={1440}
+                        height={960}
+                        sizes="(max-width: 767px) 100vw, (max-width: 1200px) 70vw, 820px"
+                      />
+                    </a>
+                  </div>
+                  <figcaption>{project.screenshots.featureCaption}</figcaption>
+                </figure>
+                <figure className="case-mobile-shot">
+                  <div>
+                    <a
+                      href={project.screenshots.mobile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open full-size ${project.name} mobile website preview`}
+                    >
+                      <Image
+                        src={project.screenshots.mobile}
+                        alt={`${project.name} public website on mobile`}
+                        width={390}
+                        height={844}
+                        sizes="(max-width: 767px) 260px, 280px"
+                      />
+                    </a>
+                  </div>
+                  <figcaption>The public website on mobile.</figcaption>
+                </figure>
+              </div>
+            </section>
+          )}
+          <section
+            className="case-contributions"
+            aria-labelledby="contributions-title"
+          >
+            <div className="case-contribution-heading">
+              <span className="eyebrow">MY PART IN THE PRODUCT</span>
+              <h2 id="contributions-title">
+                Where I <span className="serif-accent">contributed.</span>
+              </h2>
+              <p>Development work across the following areas.</p>
+            </div>
+            <ul className="case-contribution-list">
+              {project.contributions.map((item) => (
+                <li key={item}>
+                  <Check size={19} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="case-stack" aria-labelledby="stack-title">
+            <div>
+              <span className="eyebrow">THE TECHNOLOGY</span>
+              <h2 id="stack-title">Tools behind the work.</h2>
+            </div>
             <div className="tag-list">
               {project.stack.map((tag) => (
                 <span key={tag}>{tag}</span>
               ))}
             </div>
-          </aside>
-          <div>
-            <h2>The project</h2>
-            <p>{project.description}</p>
-            <h2>What I contributed</h2>
-            <ul className="contribution-list">
-              {project.contributions.map((item) => (
-                <li key={item}>
-                  <Check size={18} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="detail-note">
-              The visual above is an illustrative concept. Actual project
-              screenshots will be added when available.
-            </p>
-            <Button asChild>
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent(`Let's talk about ${project.name}`)}`}
-              >
-                <Mail size={16} /> Let’s talk about this work
-              </a>
-            </Button>
+          </section>
+          <div className="case-contact">
+            <p>Have a similar challenge in mind?</p>
+            <a
+              className="text-link"
+              href={`mailto:${profile.email}?subject=${encodeURIComponent(`Let's talk about ${project.name}`)}`}
+            >
+              <Mail size={16} aria-hidden="true" /> Let's talk about it
+            </a>
           </div>
+          <Link className="case-next" href={`/projects/${next.slug}`}>
+            <span className="eyebrow">ANOTHER PRODUCT, ANOTHER CHALLENGE</span>
+            <h2>
+              {next.name}
+              <span>.</span>
+            </h2>
+            <p>{next.summary}</p>
+            <span className="text-link">Explore project</span>
+          </Link>
         </div>
-        <Link className="next-project" href={`/projects/${next.slug}`}>
-          <span className="eyebrow">EXPLORE ANOTHER PROJECT</span>
-          <h2>{next.name}</h2>
-          <p>{next.summary}</p>
-        </Link>
       </main>
       <footer className="footer container">
         <Link href="/" className="wordmark">

@@ -13,9 +13,9 @@ Open http://127.0.0.1:3000. Run `npm run typecheck` and `npm run build` to valid
 
 ## Content
 
-- Edit `src/data/portfolio.ts` for the profile, projects, skills, and combined experience/education timeline.
+- Edit `src/data/portfolio.ts` for the profile, certifications, recommendations, skills, and combined experience/education timeline. Project content is in `src/data/projects.ts`; the logo strip is in `src/data/technologies.ts`.
 - The resume is served from `public/jil_patel.pdf`.
-- Project visuals are explicitly labeled illustrative concepts. Replace them with approved screenshots when supplied; they are not representations of the actual product UIs.
+- Project cards and detail pages use optimized screenshots of the four public websites, stored in `public/projects/`. Their source URLs and capture date are recorded in `public/projects/README.md`. These website previews show current public product presentations; contribution notes describe Jil�s recorded development work. Healthcare remains a text-based project without a fabricated interface.
 - `src/components/coming-content.tsx` displays certifications and LinkedIn recommendations. Edit their details in `src/data/portfolio.ts`; images are in `public/certifications/` and `public/testimonials/`.
 - The resume supplies the LinkedIn and email links. A GitHub link is omitted until the correct profile is provided.
 - Contact links open the visitor's email application. No contact data is collected or stored.
@@ -25,8 +25,9 @@ The original resume and Word document remain in the parent folder. No hosting ac
 
 ## Verification in this workspace
 
-- TypeScript validation and Tailwind stylesheet compilation passed.
-- An isolated React preview passed layout checks at widths of 320, 390, 768, 1024, and 1440 pixels, with no horizontal page overflow or browser errors.
-- Mobile navigation and opening/closing the certification dialog passed browser checks.
-- Screenshots and the preview harness are in the ignored `.verification/` directory. This harness substitutes plain anchors for Next.js links; it does not verify Next.js routing or the production build.
-- A complete dependency installation and production build could not finish because this environment blocks npm network access and some Next.js dependencies are absent from its local cache. Run `npm install` followed by `npm run build` in an environment with registry access before publishing. Locally restored dependency directories are incomplete; `npm install` is still required.
+- TypeScript validation and the production static export pass.
+- The homepage and all five project routes passed browser checks at 320, 390, 768, and 1440 pixels, with no horizontal overflow or browser errors. All project previews loaded.
+- Project navigation, the return-to-projects link, and the unknown-project 404 response passed.
+- Certification previews, the AWS PDF, and logo-strip controls were checked in Chrome against the local Next.js server.
+- Browser scripts and review screenshots are stored in the ignored `.verification/` directory.
+- The installed Next.js version reports a security upgrade recommendation; address that before publishing.

@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { Plus } from "lucide-react";
-import type { Project } from "@/data/portfolio";
+﻿import Link from "next/link";
+import type { PublicProject } from "@/data/projects";
 import { ProjectVisual } from "@/components/project-visual";
 import { Reveal } from "@/components/reveal";
 
@@ -8,36 +7,47 @@ export function ProjectCard({
   project,
   index,
 }: {
-  project: Project;
+  project: PublicProject;
   index: number;
 }) {
   return (
-    <Reveal
-      delay={(index % 2) * 0.08}
-      className={index === 0 ? "project-card featured-project" : "project-card"}
-    >
+    <Reveal delay={(index % 2) * 0.08} className="project-card">
       <Link
         href={`/projects/${project.slug}`}
-        className="project-link"
-        aria-label={`Explore ${project.name}`}
+        className="project-cover-link"
+        aria-label={`View ${project.name} project details`}
       >
         <ProjectVisual project={project} />
-        <div className="project-info">
-          <div>
-            <span className="eyebrow">{project.category}</span>
-            <h3>{project.name}</h3>
-            <p>{project.summary}</p>
-          </div>
-          <span className="project-open">
-            <Plus size={21} />
-          </span>
-        </div>
+      </Link>
+      <div className="project-card-content">
+        <span className="eyebrow">{project.category}</span>
+        <h3>
+          <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+        </h3>
+        <p className="project-card-summary">{project.summary}</p>
+        <p className="project-card-role">{project.role}</p>
         <div className="tag-list">
           {project.stack.slice(0, 4).map((tag) => (
             <span key={tag}>{tag}</span>
           ))}
         </div>
-      </Link>
+        <div className="project-card-actions">
+          <Link className="text-link" href={`/projects/${project.slug}`}>
+            Explore project<span className="sr-only">: {project.name}</span>
+          </Link>
+          <a
+            className="project-site-link"
+            href={project.website}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit website
+            <span className="sr-only">
+              : {project.name} (opens in a new tab)
+            </span>
+          </a>
+        </div>
+      </div>
     </Reveal>
   );
 }
