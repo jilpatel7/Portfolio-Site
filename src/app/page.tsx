@@ -1,3 +1,4 @@
+import { SiteStructuredData } from "@/components/site-structured-data";
 import { AboutBackground } from "@/components/about-background";
 import { Footer } from "@/components/footer";
 import Image from "next/image";
@@ -26,6 +27,7 @@ import { journey, profile, projects, skillGroups } from "@/data/portfolio";
 export default function Home() {
   return (
     <>
+      <SiteStructuredData />
       <Navigation />
       <main id="main">
         <section id="home" className="hero container">

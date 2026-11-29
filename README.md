@@ -19,7 +19,9 @@ Open http://127.0.0.1:3000. Run `npm run typecheck` and `npm run build` to valid
 - `src/components/coming-content.tsx` displays certifications and LinkedIn recommendations. Edit their details in `src/data/portfolio.ts`; images are in `public/certifications/` and `public/testimonials/`.
 - The resume supplies the LinkedIn and email links. A GitHub link is omitted until the correct profile is provided.
 - Contact links open the visitor's email application. No contact data is collected or stored.
-- Add the real domain and social preview image to metadata when ready for publication.
+- Production SEO settings use `https://www.jilpatel.site` from `src/data/site.ts`. The static export includes `robots.txt`, a sitemap of the homepage and project pages, and a canonical URL for each page. The homepage includes Person and WebSite JSON-LD.
+- The sharing image is `public/social-preview.png`; its editable source is `public/social-preview.svg`.
+- After deploying SEO updates, verify the domain in Google Search Console, submit `https://www.jilpatel.site/sitemap.xml`, and request homepage indexing. Configure the non-www redirect in Vercel.
 
 The original resume and Word document remain in the parent folder. No hosting account or deployment is required for local development.
 

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { site } from "@/data/site";
 import type { ReactNode } from "react";
 import "./globals.css";
 import "./projects.css";
@@ -9,23 +10,26 @@ import "./footer.css";
 import "./about.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Jil Patel | Full Stack Developer",
-    template: "%s | Jil Patel",
-  },
-  description:
-    "Full Stack Developer building thoughtful web experiences, SaaS platforms, AI-powered tools, and real-time applications. Explore Jil Patel’s work and experience.",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: "%s | Jil Patel" },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Jil Patel | Full Stack Developer",
-    description:
-      "Thoughtful interfaces. Reliable systems. Explore my selected work.",
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
     type: "website",
     locale: "en_US",
+    images: [site.socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jil Patel | Full Stack Developer",
-    description: "Thoughtful interfaces. Reliable systems.",
+    title: site.title,
+    description: site.description,
+    images: [site.socialImage],
   },
   robots: { index: true, follow: true },
   icons: { icon: "/icon.svg" },

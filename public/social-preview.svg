@@ -1,0 +1,26 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="46" height="46" rx="5" fill="none" stroke="#c9d8bc" stroke-opacity=".25"/></pattern>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#294f3e"/><stop offset="1" stop-color="#142f26"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#fafbf9"/>
+  <rect x="32" y="32" width="1136" height="566" rx="26" fill="none" stroke="#dbe5d3"/>
+  <rect x="805" y="32" width="363" height="566" rx="26" fill="url(#panel)"/>
+  <rect x="805" y="32" width="363" height="566" rx="26" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="72" y="111" font-size="54" font-weight="700" letter-spacing="-4" fill="#202c25">jil<tspan fill="#245c46">.</tspan></text>
+    <text x="72" y="207" font-size="13" font-weight="600" letter-spacing="3" fill="#607856">THE PERSON BEHIND THE PIXELS</text>
+    <text x="68" y="301" font-size="88" letter-spacing="-4" fill="#202c25">Jil Patel</text>
+    <text x="72" y="373" font-family="Georgia, serif" font-style="italic" font-size="50" letter-spacing="-1.5" fill="#245c46">Full Stack Developer</text>
+    <text x="72" y="434" font-size="24" fill="#667269">Thoughtful code.</text>
+    <text x="72" y="469" font-size="24" fill="#667269">Meaningful experiences.</text>
+    <g fill="#f0f4ea" stroke="#d6e2cc"><rect x="72" y="520" width="88" height="36" rx="18"/><rect x="170" y="520" width="100" height="36" rx="18"/><rect x="280" y="520" width="123" height="36" rx="18"/><rect x="413" y="520" width="94" height="36" rx="18"/></g>
+    <g font-size="14" fill="#496343" text-anchor="middle"><text x="116" y="543">React</text><text x="220" y="543">Next.js</text><text x="341" y="543">TypeScript</text><text x="460" y="543">Python</text></g>
+    <circle cx="986" cy="265" r="112" fill="#d1e0b708" stroke="#cadca130"/>
+    <circle cx="986" cy="265" r="144" fill="none" stroke="#cadca118"/>
+    <text x="986" y="294" font-family="Consolas, monospace" font-size="86" fill="#d5e4b3" text-anchor="middle">&lt;/&gt;</text>
+    <line x1="858" y1="467" x2="1115" y2="467" stroke="#bace9e40"/>
+    <text x="986" y="512" font-size="21" fill="#edf5dd" text-anchor="middle">www.jilpatel.site</text>
+    <text x="986" y="543" font-size="12" letter-spacing="2" fill="#b7cba6" text-anchor="middle">PORTFOLIO &amp; SELECTED WORK</text>
+  </g>
+</svg>

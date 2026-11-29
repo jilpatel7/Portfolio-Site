@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Globe, Mail } from "lucide-react";
+import { site } from "@/data/site";
 import { projects, profile } from "@/data/portfolio";
 import { ProjectVisual } from "@/components/project-visual";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  return { title: project?.name ?? "Project", description: project?.summary };
+  if (!project) notFound();
+  const title = `${project.name} | ${site.name}`;
+  const url = `/projects/${project.slug}`;
+  return {
+    title: project.name,
+    description: project.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: project.summary,
+      url,
+      siteName: site.name,
+      type: "website",
+      locale: "en_US",
+      images: [site.socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: project.summary,
+      images: [site.socialImage],
+    },
+  };
 }
 export default async function ProjectPage({
   params,
