@@ -6,16 +6,42 @@ export const profile = {
   resume: "/jil_patel.pdf",
 };
 
-export const certification = {
-  title: "Academy Accreditation - Databricks Fundamentals",
-  issuer: "Databricks",
-  date: "2026-11-20",
-  displayDate: "November 20, 2026",
-  credentialId: "201079442",
-  url: "https://credentials.databricks.com/3c7e15b8-8ef3-40ac-b28f-9691c7859e56",
-  badge: "/certifications/databricks-fundamentals-badge.png",
-  certificate: "/certifications/databricks-fundamentals-certificate.png",
-};
+export const certifications = [
+  {
+    id: "aws-cloud-essentials",
+    title: "AWS Knowledge: Cloud Essentials",
+    issuer: "Amazon Web Services",
+    category: "CLOUD FOUNDATIONS",
+    description:
+      "Cloud fundamentals, backed by AWS Cloud Practitioner Essentials training.",
+    date: "2026-11-27",
+    dateLabel: "Completed",
+    displayDate: "November 27, 2026",
+    url: "https://www.credly.com/badges/0be8c0e2-685e-4afb-b605-a7049b7b07f8/public_url",
+    badge: "/certifications/aws-cloud-essentials-badge.png",
+    certificate: "/certifications/aws-cloud-essentials-certificate.pdf",
+    certificateFormat: "pdf",
+    certificateTitle: "AWS Cloud Practitioner Essentials",
+    theme: "aws",
+  },
+  {
+    id: "databricks-fundamentals",
+    title: "Databricks Fundamentals",
+    issuer: "Databricks",
+    category: "DATA & ANALYTICS",
+    description: "Academy accreditation in Databricks Fundamentals.",
+    date: "2026-11-20",
+    dateLabel: "Issued",
+    credentialId: "201079442",
+    displayDate: "November 20, 2026",
+    url: "https://credentials.databricks.com/3c7e15b8-8ef3-40ac-b28f-9691c7859e56",
+    badge: "/certifications/databricks-fundamentals-badge.png",
+    certificate: "/certifications/databricks-fundamentals-certificate.png",
+    certificateFormat: "image",
+    certificateTitle: "Academy Accreditation - Databricks Fundamentals",
+    theme: "databricks",
+  },
+] as const;
 
 export const testimonials = [
   {
