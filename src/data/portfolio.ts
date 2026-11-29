@@ -2,6 +2,8 @@ export const profile = {
   name: "Jil Patel",
   image: "/jil-patel.jpg",
   email: "pateljil8244@gmail.com",
+  phone: "+919979442145",
+  displayPhone: "+91 99794 42145",
   linkedin: "https://www.linkedin.com/in/jil-patel-05a520233/",
   resume: "/jil_patel.pdf",
 };
@@ -123,7 +125,7 @@ export const skillGroups = [
 export const journey = [
   {
     kind: "work",
-    date: "JAN 2024 — PRESENT",
+    date: "JAN 2024 TO PRESENT",
     title: "Software Engineer",
     organization: "eSparkBiz Technologies",
     detail: "Ahmedabad, Gujarat",
@@ -141,7 +143,7 @@ export const journey = [
   },
   {
     kind: "education",
-    date: "2020 — 2024",
+    date: "2020 TO 2024",
     title: "B.E. in Computer Science",
     organization: "Government Engineering College, Patan",
     detail: "CGPA 9.24 / 10",

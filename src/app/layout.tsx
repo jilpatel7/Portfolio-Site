@@ -2,16 +2,18 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import "./projects.css";
+import "./section-focus.css";
+import "./contact.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Jil Patel — Full Stack Developer",
+    default: "Jil Patel | Full Stack Developer",
     template: "%s | Jil Patel",
   },
   description:
     "Full Stack Developer building thoughtful web experiences, SaaS platforms, AI-powered tools, and real-time applications. Explore Jil Patel’s work and experience.",
   openGraph: {
-    title: "Jil Patel — Full Stack Developer",
+    title: "Jil Patel | Full Stack Developer",
     description:
       "Thoughtful interfaces. Reliable systems. Explore my selected work.",
     type: "website",
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jil Patel — Full Stack Developer",
+    title: "Jil Patel | Full Stack Developer",
     description: "Thoughtful interfaces. Reliable systems.",
   },
   robots: { index: true, follow: true },

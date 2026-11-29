@@ -1,0 +1,161 @@
+.skill-focus,
+.journey-entry {
+  position: relative;
+  height: 100%;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  outline: none;
+}
+.skill-focus {
+  padding: 25px 18px 22px;
+  border-top-color: var(--border);
+}
+.timeline-item {
+  padding-left: 40px;
+}
+.journey-entry {
+  padding: 20px 24px;
+}
+.skill-focus:focus-visible,
+.journey-entry:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-color: #ccd9c4;
+  background: #f2f6ed;
+}
+.skill-group:has(.skill-focus:focus-visible),
+.timeline-item:has(.journey-entry:focus-visible) {
+  z-index: 2;
+}
+.timeline-item:has(.journey-entry:focus-visible) .timeline-icon {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 0 0 1px #abc29b;
+}
+@media (hover: hover) and (pointer: fine) {
+  .skill-focus:hover,
+  .journey-entry:hover {
+    border-color: #ccd9c4;
+    background: #f2f6ed;
+    box-shadow: 0 18px 35px -23px #26462c50;
+  }
+  .skill-group:has(.skill-focus:hover),
+  .timeline-item:has(.journey-entry:hover) {
+    z-index: 2;
+  }
+  .timeline-item:has(.journey-entry:hover) .timeline-icon {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 0 1px #abc29b;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-focus,
+  .journey-entry {
+    transition:
+      scale 240ms ease,
+      translate 240ms ease,
+      background 240ms ease,
+      border-color 240ms ease,
+      box-shadow 240ms ease;
+  }
+  .skill-group,
+  .timeline-item {
+    transition: filter 240ms ease;
+  }
+  .timeline-icon {
+    transition:
+      background 240ms ease,
+      color 240ms ease,
+      box-shadow 240ms ease;
+  }
+  .skill-focus:focus-visible {
+    scale: 1.04;
+    translate: 0 -4px;
+  }
+  .journey-entry:focus-visible {
+    scale: 1.015;
+    translate: 4px -2px;
+  }
+  .skills-grid:has(.skill-focus:focus-visible)
+    .skill-group:not(:has(.skill-focus:is(:hover, :focus-visible))) {
+    filter: blur(0.6px) opacity(0.55);
+  }
+  .timeline:has(.journey-entry:focus-visible)
+    .timeline-item:not(:has(.journey-entry:is(:hover, :focus-visible))) {
+    filter: opacity(0.6);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .skill-focus:hover {
+      scale: 1.04;
+      translate: 0 -4px;
+    }
+    .journey-entry:hover {
+      scale: 1.015;
+      translate: 4px -2px;
+    }
+    .skills-grid:has(.skill-focus:is(:hover, :focus-visible))
+      .skill-group:not(:has(.skill-focus:is(:hover, :focus-visible))) {
+      filter: blur(0.6px) opacity(0.55);
+    }
+    .timeline:has(.journey-entry:is(:hover, :focus-visible))
+      .timeline-item:not(:has(.journey-entry:is(:hover, :focus-visible))) {
+      filter: opacity(0.6);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .skill-focus {
+    padding-inline: 10px;
+  }
+  .journey-entry {
+    padding-inline: 16px;
+  }
+}
+@property --focus-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.skill-focus::after,
+.journey-entry::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--focus-border-angle),
+    transparent 0deg,
+    #a2bc8640 60deg,
+    #245c46 110deg,
+    #8cae6f 140deg,
+    transparent 190deg,
+    transparent 360deg
+  );
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes focus-border-travel {
+  to {
+    --focus-border-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-focus:focus-visible::after,
+  .journey-entry:focus-visible::after {
+    opacity: 1;
+    animation: focus-border-travel 3.5s linear infinite;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .skill-focus:hover::after,
+    .journey-entry:hover::after {
+      opacity: 1;
+      animation: focus-border-travel 3.5s linear infinite;
+    }
+  }
+}

@@ -182,7 +182,7 @@ export const projects: Project[] = [
       feature: "/projects/cico-pms-detail.webp",
       mobile: "/projects/cico-pms-mobile.webp",
       featureCaption:
-        "CICO�s public website introduces a sample-property demo and its front-desk workflows.",
+        "CICO’s public website introduces a sample-property demo and its front-desk workflows.",
     },
   },
   {
@@ -226,7 +226,7 @@ export const projects: Project[] = [
       feature: "/projects/hexitime-detail.webp",
       mobile: "/projects/hexitime-mobile.webp",
       featureCaption:
-        "Hexitime�s public website explains how members offer expertise, make connections, and exchange time.",
+        "Hexitime’s public website explains how members offer expertise, make connections, and exchange time.",
     },
   },
   {

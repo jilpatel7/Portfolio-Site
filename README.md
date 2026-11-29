@@ -1,4 +1,4 @@
-# Portfolio-Site — Jil Patel
+# Portfolio-Site | Jil Patel
 
 A responsive, light-first portfolio built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui components built on Radix, and Motion. A dark-mode toggle is intentionally deferred.
 
@@ -15,7 +15,7 @@ Open http://127.0.0.1:3000. Run `npm run typecheck` and `npm run build` to valid
 
 - Edit `src/data/portfolio.ts` for the profile, certifications, recommendations, skills, and combined experience/education timeline. Project content is in `src/data/projects.ts`; the logo strip is in `src/data/technologies.ts`.
 - The resume is served from `public/jil_patel.pdf`.
-- Project cards and detail pages use optimized screenshots of the four public websites, stored in `public/projects/`. Their source URLs and capture date are recorded in `public/projects/README.md`. These website previews show current public product presentations; contribution notes describe Jil�s recorded development work. Healthcare remains a text-based project without a fabricated interface.
+- Project cards and detail pages use optimized screenshots of the four public websites, stored in `public/projects/`. Their source URLs and capture date are recorded in `public/projects/README.md`. These website previews show current public product presentations; contribution notes describe Jil's recorded development work. Healthcare remains a text-based project without a fabricated interface.
 - `src/components/coming-content.tsx` displays certifications and LinkedIn recommendations. Edit their details in `src/data/portfolio.ts`; images are in `public/certifications/` and `public/testimonials/`.
 - The resume supplies the LinkedIn and email links. A GitHub link is omitted until the correct profile is provided.
 - Contact links open the visitor's email application. No contact data is collected or stored.

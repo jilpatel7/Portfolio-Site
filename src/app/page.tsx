@@ -7,7 +7,6 @@ import {
   GraduationCap,
   HeartPulse,
   Layers3,
-  Mail,
   MapPin,
   Mouse,
   Sparkles,
@@ -18,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { ProjectCard } from "@/components/project-card";
 import { TechStack } from "@/components/tech-stack";
+import { ContactSection } from "@/components/contact-section";
 import { ComingContent } from "@/components/coming-content";
 import { journey, profile, projects, skillGroups } from "@/data/portfolio";
 
@@ -247,13 +247,19 @@ export default function Home() {
                   className="skill-group"
                   delay={index * 0.05}
                 >
-                  <span className="eyebrow">{group.label}</span>
-                  <h3>{group.title}</h3>
-                  <div className="tag-list">
-                    {group.skills.map((skill) => (
-                      <span key={skill}>{skill}</span>
-                    ))}
-                  </div>
+                  <article
+                    className="skill-focus"
+                    tabIndex={0}
+                    aria-labelledby={`skill-group-${index}`}
+                  >
+                    <span className="eyebrow">{group.label}</span>
+                    <h3 id={`skill-group-${index}`}>{group.title}</h3>
+                    <div className="tag-list">
+                      {group.skills.map((skill) => (
+                        <span key={skill}>{skill}</span>
+                      ))}
+                    </div>
+                  </article>
                 </Reveal>
               ))}
             </div>
@@ -296,11 +302,17 @@ export default function Home() {
                       <BriefcaseBusiness size={18} />
                     )}
                   </div>
-                  <span className="eyebrow">{item.date}</span>
-                  <h3>{item.title}</h3>
-                  <h4>{item.organization}</h4>
-                  <span className="timeline-detail">{item.detail}</span>
-                  <p>{item.description}</p>
+                  <article
+                    className="journey-entry"
+                    tabIndex={0}
+                    aria-labelledby={`journey-entry-${i}`}
+                  >
+                    <span className="eyebrow">{item.date}</span>
+                    <h3 id={`journey-entry-${i}`}>{item.title}</h3>
+                    <h4>{item.organization}</h4>
+                    <span className="timeline-detail">{item.detail}</span>
+                    <p>{item.description}</p>
+                  </article>
                 </Reveal>
               ))}
             </div>
@@ -309,37 +321,7 @@ export default function Home() {
 
         <ComingContent />
 
-        <section id="contact" className="contact-section">
-          <div className="container">
-            <Reveal>
-              <span className="eyebrow">HAVE SOMETHING IN MIND?</span>
-              <div className="contact-heading">
-                <h2>
-                  Let’s make
-                  <br />
-                  <span className="serif-accent">something matter.</span>
-                </h2>
-                <a
-                  className="contact-circle"
-                  href={`mailto:${profile.email}`}
-                  aria-label="Email Jil Patel"
-                >
-                  <Mail size={32} strokeWidth={1.3} />
-                </a>
-              </div>
-              <div className="contact-bottom">
-                <p>
-                  A project, an opportunity, or just a hello.
-                  <br />
-                  I’d love to hear from you.
-                </p>
-                <a className="email-link" href={`mailto:${profile.email}`}>
-                  {profile.email}
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <ContactSection />
       </main>
       <footer className="footer container">
         <a className="wordmark" href="#home" aria-label="Back to top">
