@@ -1,3 +1,4 @@
+import { AboutBackground } from "@/components/about-background";
 import { Footer } from "@/components/footer";
 import Image from "next/image";
 import Link from "next/link";
@@ -125,11 +126,16 @@ export default function Home() {
 
         <TechStack />
 
-        <section id="about" className="section about-section">
+        <section
+          id="about"
+          className="section about-section"
+          aria-labelledby="about-title"
+        >
+          <AboutBackground />
           <div className="container about-grid">
-            <Reveal>
+            <Reveal className="about-heading">
               <span className="eyebrow">THE PERSON BEHIND THE PIXELS</span>
-              <h2>
+              <h2 id="about-title">
                 A builder’s mindset.
                 <br />
                 <span className="serif-accent">A human perspective.</span>

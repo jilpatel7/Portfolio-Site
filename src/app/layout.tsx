@@ -6,6 +6,7 @@ import "./section-focus.css";
 import "./contact.css";
 import "./navigation.css";
 import "./footer.css";
+import "./about.css";
 
 export const metadata: Metadata = {
   title: {
