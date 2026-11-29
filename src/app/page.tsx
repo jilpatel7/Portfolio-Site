@@ -1,3 +1,4 @@
+import { Footer } from "@/components/footer";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -323,15 +324,7 @@ export default function Home() {
 
         <ContactSection />
       </main>
-      <footer className="footer container">
-        <a className="wordmark" href="#home" aria-label="Back to top">
-          jil<span>.</span>
-        </a>
-        <p>© {new Date().getFullYear()} Jil Patel. Crafted with care.</p>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn <LinkedInIcon size={15} />
-        </a>
-      </footer>
+      <Footer />
     </>
   );
 }

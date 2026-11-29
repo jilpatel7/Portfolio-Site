@@ -132,20 +132,6 @@ h2 {
 .skip-link:focus {
   top: 12px;
 }
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(250, 251, 249, 0.94);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid #e5e9e1;
-}
-.nav-inner {
-  height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
 .wordmark {
   font-size: 37px;
   line-height: 1;
@@ -154,54 +140,6 @@ h2 {
 }
 .wordmark span {
   color: var(--primary);
-}
-.desktop-nav {
-  display: flex;
-  gap: 34px;
-  margin-left: 70px;
-}
-.desktop-nav a {
-  color: var(--muted);
-  font-size: 14px;
-  transition: color 0.2s;
-}
-.desktop-nav a:hover {
-  color: var(--primary);
-}
-.nav-contact {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 14px;
-  font-weight: 500;
-  border: 1px solid var(--border);
-  padding: 12px 20px;
-  border-radius: 30px;
-  transition: background 0.2s;
-}
-.nav-contact:hover {
-  background: var(--surface);
-}
-.contact-dot {
-  height: 7px;
-  width: 7px;
-  background: var(--primary);
-  border-radius: 50%;
-}
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.mobile-toggle {
-  display: none;
-}
-.mobile-nav {
-  display: flex;
-  flex-direction: column;
-  padding: 16px 28px 28px;
-  gap: 18px;
-  border-top: 1px solid var(--border);
 }
 .hero {
   display: grid;
@@ -945,26 +883,6 @@ h2 {
 .dialog-close:hover {
   background: var(--surface);
 }
-.footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding-block: 32px;
-}
-.footer .wordmark {
-  font-size: 30px;
-}
-.footer p {
-  font-size: 11px;
-}
-.footer > a:last-child:not(.wordmark) {
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--primary);
-}
 .not-found {
   min-height: 80dvh;
   display: flex;
@@ -1077,13 +995,6 @@ h2 {
   }
   .section {
     padding: 75px 0;
-  }
-  .nav-inner {
-    height: 75px;
-  }
-  .desktop-nav {
-    gap: 22px;
-    margin-left: 0;
   }
   .hero {
     padding-top: 55px;
@@ -1238,20 +1149,6 @@ h2 {
   }
   .section {
     padding: 64px 0;
-  }
-  .nav-inner {
-    height: 72px;
-  }
-  .desktop-nav {
-    display: none;
-  }
-  .mobile-toggle {
-    display: inline-flex;
-  }
-  .nav-contact {
-    font-size: 12px;
-    padding: 9px 15px;
-    gap: 10px;
   }
   .wordmark {
     font-size: 34px;
@@ -1448,19 +1345,6 @@ h2 {
   }
   .journey-entry > .eyebrow {
     font-size: 10px;
-  }
-  .footer {
-    flex-wrap: wrap;
-    padding-block: 27px;
-    gap: 18px;
-  }
-  .footer p {
-    font-size: 10px;
-    order: 3;
-    flex-basis: 100%;
-  }
-  .footer > a:last-child:not(.wordmark) {
-    margin-left: auto;
   }
   .dialog-content {
     padding: 35px 25px;

@@ -4,6 +4,8 @@ import "./globals.css";
 import "./projects.css";
 import "./section-focus.css";
 import "./contact.css";
+import "./navigation.css";
+import "./footer.css";
 
 export const metadata: Metadata = {
   title: {
@@ -34,7 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body id="page-top">
         <a className="skip-link" href="#main">
           Skip to content
         </a>

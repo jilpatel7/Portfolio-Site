@@ -1,3 +1,4 @@
+import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -226,12 +227,7 @@ export default async function ProjectPage({
           </Link>
         </div>
       </main>
-      <footer className="footer container">
-        <Link href="/" className="wordmark">
-          jil<span>.</span>
-        </Link>
-        <p>Thoughtful code. Meaningful experiences.</p>
-      </footer>
+      <Footer />
     </>
   );
 }
