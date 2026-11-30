@@ -1,3 +1,13 @@
+.contact-honeypot {
+  display: none;
+}
+.contact-form-bottom > .contact-feedback {
+  color: #31553d;
+  font-size: 13px;
+}
+.contact-form-bottom > .contact-feedback-error {
+  color: #a12626;
+}
 .contact-studio {
   position: relative;
   overflow: hidden;

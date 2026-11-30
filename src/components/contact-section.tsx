@@ -1,11 +1,48 @@
 "use client";
 
 import Image from "next/image";
+import { useRef, useState, type FormEvent } from "react";
 import { Mail, MessageSquareText, Phone } from "lucide-react";
 import { LinkedInIcon } from "@/components/linkedin-icon";
 import { profile } from "@/data/portfolio";
 
 export function ContactSection() {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState("");
+  const submitting = useRef(false);
+
+  async function submitMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting.current) return;
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    submitting.current = true;
+    setStatus("sending");
+    setFeedback("Sending your message…");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(fields)),
+        signal: AbortSignal.timeout(20_000),
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.error || "Your message could not be sent. Please try again or email me directly.");
+      }
+      form.reset();
+      setStatus("success");
+      setFeedback("Your message has been sent. Thanks for getting in touch!");
+    } catch (error) {
+      setStatus("error");
+      setFeedback(error instanceof Error && error.name === "Error"
+        ? error.message
+        : "Your message could not be sent. Please try again or email me directly.");
+    } finally {
+      submitting.current = false;
+    }
+  }
+
   return (
     <section
       id="contact"
@@ -80,10 +117,15 @@ export function ContactSection() {
           </div>
           <form
             className="contact-form"
-            aria-label="Contact form preview"
-            aria-describedby="contact-preview-note"
-            onSubmit={(event) => event.preventDefault()}
+            aria-label="Contact form"
+            aria-describedby="contact-form-note"
+            aria-busy={status === "sending"}
+            onSubmit={submitMessage}
           >
+            <div className="contact-honeypot" aria-hidden="true" inert>
+              <label htmlFor="contact-website">Leave this field empty</label>
+              <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
             <div className="contact-field-row">
               <div className="contact-field">
                 <label htmlFor="contact-name">Your name</label>
@@ -94,6 +136,7 @@ export function ContactSection() {
                   placeholder="Your full name"
                   autoComplete="name"
                   maxLength={100}
+                  required
                 />
               </div>
               <div className="contact-field">
@@ -105,6 +148,7 @@ export function ContactSection() {
                   placeholder="you@example.com"
                   autoComplete="email"
                   maxLength={254}
+                  required
                 />
               </div>
             </div>
@@ -133,18 +177,21 @@ export function ContactSection() {
                 name="message"
                 rows={5}
                 maxLength={5000}
+                required
                 placeholder="Tell me a little about your idea, your team, or what you are working on..."
               />
             </div>
             <div className="contact-form-bottom">
-              <button className="contact-send" type="submit" disabled>
-                <Mail size={17} strokeWidth={1.6} aria-hidden="true" /> Send
-                message
+              <button className="contact-send" type="submit" disabled={status === "sending"}>
+                <Mail size={17} strokeWidth={1.6} aria-hidden="true" />
+                {status === "sending" ? "Sending…" : "Send message"}
               </button>
-              <p id="contact-preview-note">
-                Form preview. Sending isn&rsquo;t available yet.
-                <br />
-                You can reach me directly by email or phone.
+              <p id="contact-form-note">
+                Your details are used to respond to your message.
+                You can also <a href={`mailto:${profile.email}`}>email me directly</a>.
+              </p>
+              <p role="status" aria-live="polite" className={`contact-feedback ${status === "error" ? "contact-feedback-error" : ""}`}>
+                {feedback}
               </p>
             </div>
           </form>
